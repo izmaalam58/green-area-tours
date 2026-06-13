@@ -1,0 +1,258 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+/* NAVBAR */
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Vertically centers the logo and nav links */
+    background: #0a5c36;
+    color: white;
+    padding: 15px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 100; /* Keeps the navbar on top of everything else */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); /* Adds a subtle depth separator */
+}
+
+/* Fixes logo spacing */
+.navbar .logo {
+    font-size: 24px;
+    margin: 0;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    align-items: center; /* Centers items vertically inside the list */
+}
+
+.navbar ul li {
+    margin: 0 12px; /* Slightly tighter spacing to fit all links cleanly */
+}
+
+.navbar ul li a {
+    color: rgba(255, 255, 255, 0.9); /* Bright, readable white */
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    transition: color 0.2s ease;
+}
+
+/* Subtle hover state for links */
+.navbar ul li a:hover {
+    color: #a3e2c1; /* Light mint green accent on hover */
+}
+
+/* Specific styling to fix the "Welcome, user" message contrast */
+.navbar ul li span, 
+.navbar ul li.welcome-msg {
+    color: #a3e2c1 !important; /* Highlights the name clearly in mint green */
+    font-weight: bold;
+    font-size: 15px;
+}
+/* HOME */
+.home {
+    background: url('home-image.jpg') no-repeat center/cover;
+    height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.overlay {
+    background: rgba(0,0,0,0.5);
+    color: white;
+    padding: 40px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.overlay button {
+    padding: 10px 20px;
+    border: none;
+    background: green;
+    color: white;
+    cursor: pointer;
+}
+
+/* SECTIONS */
+section {
+    padding: 60px;
+    text-align: center;
+}
+
+/* CARDS */
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    width: 200px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* GALLERY */
+.gallery img {
+    width: 200px;
+    height: 150px;
+    object-fit: cover;
+    margin: 10px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.1);
+}
+
+/* FORM */
+form {
+    display: flex;
+    flex-direction: column;
+    width: 250px;
+    margin: auto;
+}
+
+form input, form select, form button {
+    margin: 8px 0;
+    padding: 10px;
+}
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+  background: white;
+  width: 300px;
+  margin: 10% auto;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.modal-content input {
+  width: 90%;
+  margin: 10px 0;
+  padding: 10px;
+}
+
+.modal-content button {
+  padding: 10px 20px;
+  background: green;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.close {
+  float: right;
+  font-size: 22px;
+  cursor: pointer;
+}
+/* 1. Fixes the layout so the close button anchors perfectly to the top-right corner */
+.modal-content {
+    position: relative; 
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 24px;
+}
+
+/* 2. Adds styling for the green/red messages that appear inside the popup */
+#signupMessage {
+    margin-top: 15px;
+    font-size: 14px;
+    text-align: center;
+}
+/* popups */
+
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.popup-box {
+    background: white;
+    padding: 25px 35px;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 280px;
+
+    animation: pop 0.25s ease;
+}
+
+.popup-box h2 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.popup-box button {
+    margin-top: 15px;
+    padding: 8px 15px;
+    border: none;
+    background: green;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+@keyframes pop {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+.booking-card {
+    padding: 15px;
+    border: 1px solid #ddd;
+    margin: 10px auto;
+    width: 70%;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.booking-card:hover {
+    transform: scale(1.02);
+}
